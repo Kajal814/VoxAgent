@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const appointmentSchema=new moongoose.Schema(
+const appointmentSchema=new mongoose.Schema(
     {
         patientName: {
     type: String,
