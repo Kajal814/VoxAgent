@@ -47,3 +47,4 @@ const Appointment=mongoose.model(
 )
 
 export default Appointment;
+

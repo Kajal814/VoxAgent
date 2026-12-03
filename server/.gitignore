@@ -21,3 +21,5 @@ Thumbs.db
 
 # Editor settings
 .vscode/
+
+tests/
