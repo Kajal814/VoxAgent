@@ -42,6 +42,18 @@ status:{
 
 );
 
+appointmentSchema.index({
+    appontmentDate:1,
+    timeSlot:1,
+},
+{
+    unique:true,
+    partialFilterExpression:{
+        status:"Booked"
+    },
+}
+)
+
 const Appointment=mongoose.model(
     "Appointment", appointmentSchema
 )
