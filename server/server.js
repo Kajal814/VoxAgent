@@ -7,6 +7,7 @@ import mongoose from 'mongoose';
 import helmet from "helmet";
 import {rateLimit} from "express-rate-limit";
 import connectDB from "./config/db.js";
+import routes from "./routes/index.js";
 
 
 dotenv.config();
@@ -46,6 +47,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+app.use("/api", routes);
+
 //error handler
 
 app.use((req,res,next)=>{
@@ -63,13 +66,15 @@ next(error);
 
 //global error handler
 
-app.use((err,req,res,next)=>{
-    const statusCode=err.statuscode ||500;
-    res.status(statusCode).json({
-        sucess:false,
-        message:
-        statusCode===500 ? "Internal Server Error": err.meassage,
-    });
+app.use((err, req, res, next) => {
+  console.error("API Error:", err.message);
+
+  const statusCode = err.statusCode || 500;
+
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
 });
 
 
