@@ -1,4 +1,6 @@
 import bookAppointment from "../services/appointmentService.js";
+import getAvailableSlots from "../services/availabilityService.js";
+import cancelAppointment from "../services/cancellationService.js";
 
 const createAppointment = async (req, res, next) => {
   try {
@@ -36,4 +38,45 @@ const createAppointment = async (req, res, next) => {
   }
 };
 
-export { createAppointment };
+const checkAvailability = async (req, res, next) => {
+  try{
+const {date} =req.query;
+const availability=await getAvailableSlots(date);
+res.status(200).json({
+  success:true,
+  message:"Available slots fetched sucessfully",
+  data:availability,
+});
+  }
+catch(error){
+  error.statusCode=error.status || 400;
+  next(error);
+}
+};
+
+const cancelAppointmentById=async(req,res,next)=>{
+  try{
+    const{appointmentId}=req.params;
+      const appointment = await cancelAppointment(appointmentId);
+
+    res.status(200).json({
+      success:true,
+      message:"Appointment cancelled successfully.",
+data:appointment,
+      });
+    }
+    catch(error){
+      if(error.name==="CastError"){
+        error.statusCode=400;
+        error.message="Invalid appointment ID.";
+
+      }
+      next(error);
+    }
+}
+
+export { 
+  createAppointment ,
+ checkAvailability,
+ cancelAppointmentById,
+};
